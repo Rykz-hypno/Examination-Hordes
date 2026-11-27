@@ -162,4 +162,4 @@ If I had to start over, I would start working on the hybrid from earlier since i
 
 There are several ways to take this project further. Epic’s mass framework would be an interesting comparison, as would the Animation Budget Allocator and Significance Manager, which I left out just to stay on the blueprint side. The horde could also be tested in a real-world scenario with real obstacles and more varied behavior, like in Days Gone.
 
-When I first saw Days Gone, I wondered how a game could handle so many enemies at once; now I have my answer to that question.
+When I first saw Days Gone, I wondered how a game could handle so many enemies at once; now that I'm done with this project, I have my answer to that question.
