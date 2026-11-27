@@ -71,12 +71,6 @@ I built this project in small steps; I tested everything in the same map with th
 
 Before I could test any enemies, I needed the player to feel good to control. I started with the weapon; I added the first-person shooter rifle to the right hand of the mannequin. also made it possible to aim down sights, added an aim offset so the player could look up and down while aiming, slowed the player down a bit when aiming, and I shoot with a simple line trace from the camera to the zombie
 
-![Player aiming down sights, shooting and looking up and down](assets/images/player-ads.gif)
-*Aim down sights with aim offset.*
-
-![Player shooting while aiming down sights](assets/images/player-shoot.gif)
-*Player shooting.*
-
 #### Version A – Baseline
 
 Zombie type A was my starting point on this whole journey. This was my baseline for every enemy type that I make in this project. It’s a simple character blueprint with an AI Controller and a Behavior Tree that just follows the player. Early on, I noticed that the AI Controllers were not destroyed when the zombie died, so they just kept piling up in the background. I fixed it relatively quickly with Event Possessed and Event Destroyed. It taught me that a performance problem is not always where you expect it to be.
@@ -93,27 +87,20 @@ Another optimization I did was AI LOD. In version C, each zombie checks the dist
 
 D is where the animation optimization takes place. It’s following the same principles as the AI LOD; zombies far away update their animations less often depending on the actual LOD level. That's why zombies far away can look a bit choppy. I also replaced the death ragdoll with a real death animation triggered by an animation montage.
 
-![Zombie playing the death animation after being shot](assets/images/d-death-animation.gif)
-*Death animation instead of ragdoll.*
-
 #### Version E – Hybrid
 
 Zombie E is the final version; it takes all of the above but makes it even better by mixing instances into the pot. A BP_HordeManager keeps track of every zombie in the level. Only the closest 40 are Zombie D; the rest are all drawn with an instanced skinned mesh component and play their animation using an animation bank. The benefit is that hundreds of enemies can be drawn at once instead of one by one. When a distant enemy gets close enough, the manager swaps the instance for a real one; when you move far away, it reverses.
 
-![Version E with collision debug view: only the closest zombies have collision outlines](assets/images/e-collision-debug.jpg)
-*Collision view: only the closest zombies are real actors.*
-
-![Zombies switching from instances to real actors as the player gets close](assets/images/e-swap.gif)
-*Instances turn into real actors as the player gets close.*
-
 ## Results
 
 ![The final hybrid horde with 600 zombies (version E)](assets/images/horde-e-600.jpg)
+
 *The final hybrid horde with 600 zombies (version E).*
 
 The final version can run hordes up to 500 and more with a stable frame rate of 60+ on my laptop with an RTX 3060 and an i7-11800H. Compared with 13 FPS on the standard setup, that is about six times faster. All tests were run in Standalone at 1280×720, with the game restarted before every test, every zombie gathered around the player, and the same camera angle for a fair comparison.
 
 ![Average FPS per version](assets/images/fps-chart.png)
+
 *Average FPS for each version and number of zombies.*
 
 | Version       | 50  | 100 | 200 | 300 | 500 |
@@ -127,6 +114,7 @@ The final version can run hordes up to 500 and more with a stable frame rate of 
 *Average FPS per version.*
 
 ![Game thread time per version](assets/images/game-thread-chart.png)
+
 *Time spent on the game thread per frame. Lower is better. The dashed line shows the 16.7 ms needed for 60 FPS.*
 
 ### Answers to the sub-questions
@@ -161,7 +149,39 @@ Version B gave no measurable improvement over version A. In B, I turned off coll
 
 Yes. Version E handles 500 zombies at 85 FPS, well above the goal of 60 FPS.
 
-<!-- Detaljbilder: övergången mellan full AI och instanser, death animation, ADS -->
+### Details
+
+<style>
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.gallery figure{margin:0}
+.gallery img{width:100%;border-radius:4px;display:block}
+.gallery figcaption{font-size:.85em;font-style:italic;color:#666;margin-top:.3rem}
+.gallery .wide{grid-column:1 / -1}
+@media (max-width:600px){.gallery{grid-template-columns:1fr}}
+</style>
+
+<div class="gallery">
+  <figure class="wide">
+    <img src="assets/images/e-swap.gif" alt="Zombies switching from instances to real actors as the player gets close">
+    <figcaption>Version E: instances turn into real actors as the player gets close.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/images/e-collision-debug.jpg" alt="Collision debug view in version E">
+    <figcaption>Collision view: only the closest zombies are real actors.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/images/d-death-animation.gif" alt="Zombie playing the death animation after being shot">
+    <figcaption>Version D: death animation instead of ragdoll.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/images/player-ads.gif" alt="Player aiming down sights and looking up and down">
+    <figcaption>Aim down sights with aim offset.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/images/player-shoot.gif" alt="Player shooting">
+    <figcaption>Player shooting.</figcaption>
+  </figure>
+</div>
 
 ## Reflection
 
