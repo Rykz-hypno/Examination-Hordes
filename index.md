@@ -74,6 +74,9 @@ Before I could test any enemies, I needed the player to feel good to control. I 
 ![Player aiming down sights, shooting and looking up and down](assets/images/player-ads.gif)
 *Aim down sights with aim offset.*
 
+![Player shooting while aiming down sights](assets/images/player-shoot.gif)
+*Player shooting.*
+
 #### Version A – Baseline
 
 Zombie type A was my starting point on this whole journey. This was my baseline for every enemy type that I make in this project. It’s a simple character blueprint with an AI Controller and a Behavior Tree that just follows the player. Early on, I noticed that the AI Controllers were not destroyed when the zombie died, so they just kept piling up in the background. I fixed it relatively quickly with Event Possessed and Event Destroyed. It taught me that a performance problem is not always where you expect it to be.
