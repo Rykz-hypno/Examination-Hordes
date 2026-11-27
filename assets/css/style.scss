@@ -1,0 +1,246 @@
+---
+---
+
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap");
+@import "{{ site.theme }}";
+
+// ---------- Palette ----------
+$bg:        #0e0e11;
+$surface:   #16161b;
+$border:    #26262e;
+$text:      #c9c9d1;
+$muted:     #8b8b96;
+$heading:   #ffffff;
+$accent:    #e53935;
+$accent-lt: #ff6b5e;
+
+// ---------- Base ----------
+body {
+  background: $bg;
+  color: $text;
+  font-family: "Inter", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+// ---------- Header ----------
+.page-header {
+  background:
+    linear-gradient(180deg, rgba(14, 14, 17, 0.55) 0%, rgba(60, 8, 8, 0.75) 60%, $bg 100%),
+    url("../images/horde-e-600.jpg") center 35% / cover no-repeat;
+  padding: 7rem 2rem 6rem;
+
+  .project-name {
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 3.6rem;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+  }
+
+  .project-tagline {
+    color: #f0d6d3;
+    opacity: 1;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+  }
+
+  .btn {
+    background-color: rgba(229, 57, 53, 0.15);
+    border-color: rgba(229, 57, 53, 0.6);
+    &:hover { background-color: rgba(229, 57, 53, 0.35); }
+  }
+
+  @media screen and (max-width: 42em) {
+    padding: 4rem 1rem 3rem;
+    .project-name { font-size: 2.2rem; }
+  }
+}
+
+// ---------- Content ----------
+.main-content {
+  max-width: 62rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+
+  h2, h3, h4 { font-family: "Oswald", sans-serif; }
+
+  h2 {
+    color: $heading;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 2rem;
+    margin-top: 3.5rem;
+    &::after {
+      content: "";
+      display: block;
+      width: 3.5rem;
+      height: 4px;
+      margin-top: 0.4rem;
+      background: $accent;
+      border-radius: 2px;
+    }
+  }
+
+  h3 {
+    color: $accent-lt;
+    font-size: 1.4rem;
+    margin-top: 2.5rem;
+  }
+
+  h4 {
+    display: inline-block;
+    color: #ffd0cb;
+    background: #2a1212;
+    border-left: 4px solid $accent;
+    padding: 0.25rem 0.8rem;
+    border-radius: 0 4px 4px 0;
+    font-size: 1.1rem;
+    letter-spacing: 0.03em;
+    margin-top: 2rem;
+  }
+
+  strong { color: $heading; }
+
+  a { color: $accent-lt; }
+
+  hr { border-color: $border; background: $border; height: 1px; }
+
+  code {
+    background: $surface;
+    color: #ffb4a8;
+    border: 1px solid $border;
+  }
+
+  // Images
+  img {
+    border-radius: 8px;
+    border: 1px solid $border;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  }
+
+  // Image captions: a paragraph that is only an <em>
+  p > em:only-child {
+    display: block;
+    text-align: center;
+    color: $muted;
+    font-size: 0.9em;
+    margin-top: -0.4rem;
+  }
+
+  // Tables
+  table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    background: $surface;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid $border;
+
+    th, td {
+      border: none;
+      border-bottom: 1px solid $border;
+      padding: 0.6rem 1rem;
+      color: $text;
+    }
+    th {
+      background: #3a1010;
+      color: $heading;
+      font-family: "Oswald", sans-serif;
+      letter-spacing: 0.04em;
+    }
+    tr:nth-child(even) td { background: #1b1b21; }
+    tr:last-child td {
+      background: rgba(229, 57, 53, 0.14);
+      color: $heading;
+      font-weight: 600;
+    }
+  }
+
+  // Contents: turn the list after the "Contents" heading into pills
+  h2#contents + ol {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    counter-reset: toc;
+
+    li {
+      counter-increment: toc;
+      margin: 0;
+    }
+    a {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      background: $surface;
+      border: 1px solid $border;
+      border-radius: 999px;
+      color: $text;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      &::before {
+        content: counter(toc) ". ";
+        color: $accent-lt;
+      }
+      &:hover { border-color: $accent; color: $heading; }
+    }
+  }
+
+  .site-footer {
+    border-top: 1px solid $border;
+    color: $muted;
+  }
+}
+
+// ---------- Key numbers ----------
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0 2.5rem;
+
+  .stat {
+    background: $surface;
+    border: 1px solid $border;
+    border-top: 3px solid $accent;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .num {
+    display: block;
+    font-family: "Oswald", sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: $heading;
+    line-height: 1.2;
+  }
+  .label {
+    display: block;
+    color: $muted;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 700px) { grid-template-columns: repeat(2, 1fr); }
+}
+
+// ---------- Gallery ----------
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 1rem 0 2rem;
+
+  figure { margin: 0; }
+  img { width: 100%; display: block; }
+  figcaption {
+    font-size: 0.85em;
+    font-style: italic;
+    color: $muted;
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+  .wide { grid-column: 1 / -1; }
+
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}

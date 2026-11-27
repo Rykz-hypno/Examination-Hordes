@@ -5,6 +5,13 @@ title: Hordes in Unreal Engine 5
 
 *Examination project by Nevzad Elezovic, Yrgo*
 
+<div class="stats">
+  <div class="stat"><span class="num">500+</span><span class="label">zombies at once</span></div>
+  <div class="stat"><span class="num">85 FPS</span><span class="label">with 500 zombies</span></div>
+  <div class="stat"><span class="num">~6×</span><span class="label">faster than baseline</span></div>
+  <div class="stat"><span class="num">5</span><span class="label">versions tested</span></div>
+</div>
+
 ## Contents
 1. [Introduction](#introduction)
 2. [Research Question](#research-question)
@@ -150,15 +157,6 @@ Version B gave no measurable improvement over version A. In B, I turned off coll
 Yes. Version E handles 500 zombies at 85 FPS, well above the goal of 60 FPS.
 
 ### Details
-
-<style>
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
-.gallery figure{margin:0}
-.gallery img{width:100%;border-radius:4px;display:block}
-.gallery figcaption{font-size:.85em;font-style:italic;color:#666;margin-top:.3rem}
-.gallery .wide{grid-column:1 / -1}
-@media (max-width:600px){.gallery{grid-template-columns:1fr}}
-</style>
 
 <div class="gallery">
   <figure class="wide">
