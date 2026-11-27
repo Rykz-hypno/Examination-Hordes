@@ -3,7 +3,7 @@ layout: default
 title: Hordes in Unreal Engine 5
 ---
 
-*Degree project by Nevzad Elezovic, Yrgo*
+*Examination project by Nevzad Elezovic, Yrgo*
 
 ## Contents
 1. [Introduction](#introduction)
@@ -71,23 +71,23 @@ I built this project in small steps; I tested everything in the same map with th
 
 Before I could test any enemies, I needed the player to feel good to control. I started with the weapon; I added the first-person shooter rifle to the right hand of the mannequin. also made it possible to aim down sights, added an aim offset so the player could look up and down while aiming, slowed the player down a bit when aiming, and I shoot with a simple line trace from the camera to the zombie
 
-### Version A – Baseline
+#### Version A – Baseline
 
 Zombie type A was my starting point on this whole journey. This was my baseline for every enemy type that I make in this project. It’s a simple character blueprint with an AI Controller and a Behavior Tree that just follows the player. Early on, I noticed that the AI Controllers were not destroyed when the zombie died, so they just kept piling up in the background. I fixed it relatively quickly with Event Possessed and Event Destroyed. It taught me that a performance problem is not always where you expect it to be.
 
-### Version B – Collision
+#### Version B – Collision
 
 Version B was focused on the collision of the character, but also the movement. I turned off physics interaction and overlap events, and made it so only the weapon and line trace can collide with the zombie. On the movement part, I enabled NavWalking for better AI performance by skipping heavy collision checks. Also lowered the tick interval to 0.1 seconds.
 
-### Version C – AI LOD
+#### Version C – AI LOD
 
 Another optimization I did was AI LOD. In version C, each zombie checks the distance between the player and itself every 0.5 seconds, with a small random delay on BeginPlay so all the zombies don't update in the same frame. Based on the distance, the enemy is placed in one of three levels: near, medium, or far. The change only affects when it moves up or down on these levels. Near runs the AI at full rate, while medium updates the movement and AI less often. Far, however, stops the Behavior Tree entirely and just uses a simple MoveTo every 2 seconds, with its capsule collision turned off. When it gets back to medium distance, the BT restarts.
 
-### Version D – Animation
+#### Version D – Animation
 
 D is where the animation optimization takes place. It’s following the same principles as the AI LOD; zombies far away update their animations less often depending on the actual LOD level. That's why zombies far away can look a bit choppy. I also replaced the death ragdoll with a real death animation triggered by an animation montage.
 
-### Version E – Hybrid
+#### Version E – Hybrid
 
 Zombie E is the final version; it takes all of the above but makes it even better by mixing instances into the pot. A BP_HordeManager keeps track of every zombie in the level. Only the closest 40 are Zombie D; the rest are all drawn with an instanced skinned mesh component and play their animation using an animation bank. The benefit is that hundreds of enemies can be drawn at once instead of one by one. When a distant enemy gets close enough, the manager swaps the instance for a real one; when you move far away, it reverses.
 
